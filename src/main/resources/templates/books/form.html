@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Form | Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/header :: header('Book Form')}"></div>
+
+    <section class="panel narrow">
+        <div class="alert error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+        <form th:action="@{/books}" th:object="${bookForm}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}">
+
+            <label for="title">Title</label>
+            <input id="title" type="text" th:field="*{title}" required>
+
+            <label for="isbn">ISBN</label>
+            <input id="isbn" type="text" th:field="*{isbn}" required>
+
+            <label for="authorId">Author</label>
+            <select id="authorId" th:field="*{authorId}" required>
+                <option value="">Select author</option>
+                <option th:each="author : ${authors}" th:value="${author.id}" th:text="${author.name}"></option>
+            </select>
+
+            <label for="totalCopies">Total Copies</label>
+            <input id="totalCopies" type="number" min="1" th:field="*{totalCopies}" required>
+
+            <label for="availableCopies">Available Copies</label>
+            <input id="availableCopies" type="number" min="0" th:field="*{availableCopies}" required>
+
+            <button type="submit">Save Book</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>

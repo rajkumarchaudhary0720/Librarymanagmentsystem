@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header(title)" class="topbar">
+    <div>
+        <h1 th:text="${title}">Library Management System</h1>
+        <p class="subtitle">Spring Boot MVC library portal</p>
+    </div>
+    <nav class="nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/books}" sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">Books</a>
+        <a th:href="@{/authors}" sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">Authors</a>
+        <a th:href="@{/issues}">Issue Records</a>
+        <a th:href="@{/users}" sec:authorize="hasRole('ADMIN')">Users</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="link-button">Logout</button>
+        </form>
+    </nav>
+</header>
+</body>
+</html>

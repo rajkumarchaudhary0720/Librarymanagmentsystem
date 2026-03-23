@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Form | Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/header :: header('User Form')}"></div>
+
+    <section class="panel narrow">
+        <div class="alert error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+        <form th:action="@{/users}" th:object="${userForm}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}">
+
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" th:field="*{fullName}" required>
+
+            <label for="username">Username</label>
+            <input id="username" type="text" th:field="*{username}" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" th:field="*{password}" th:placeholder="${userForm.id != null} ? 'Leave blank to keep current password' : ''">
+
+            <label>Roles</label>
+            <div class="checkbox-grid">
+                <label th:each="role : ${roles}" class="checkbox-item">
+                    <input type="checkbox" th:field="*{roleIds}" th:value="${role.id}">
+                    <span th:text="${role.name}">ROLE</span>
+                </label>
+            </div>
+
+            <label class="checkbox-item" for="active">
+                <input id="active" type="checkbox" th:field="*{active}">
+                <span>Active user</span>
+            </label>
+
+            <button type="submit">Save User</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>

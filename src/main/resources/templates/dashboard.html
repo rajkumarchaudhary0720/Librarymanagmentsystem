@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/header :: header('Dashboard')}"></div>
+
+    <div class="flash success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <section class="metric-grid">
+        <article class="metric-card">
+            <span>Total Books</span>
+            <strong th:text="${bookCount}">0</strong>
+        </article>
+        <article class="metric-card" sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">
+            <span>Total Authors</span>
+            <strong th:text="${authorCount}">0</strong>
+        </article>
+        <article class="metric-card" sec:authorize="hasRole('ADMIN')">
+            <span>Total Users</span>
+            <strong th:text="${userCount}">0</strong>
+        </article>
+        <article class="metric-card">
+            <span>Active Issues</span>
+            <strong th:text="${activeIssueCount}">0</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2 th:text="'Welcome, ' + ${currentUser.fullName}">Welcome</h2>
+        <p th:if="${memberOnly}">You are signed in as a member. You can view your issued books and current account activity.</p>
+        <p th:unless="${memberOnly}">Use the navigation to maintain catalog data, manage users, and issue or return books.</p>
+    </section>
+
+    <section class="two-column">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Books</h2>
+                <a th:href="@{/books}" sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">Open catalog</a>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Available</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${recentBooks}">
+                    <td th:text="${book.title}">Title</td>
+                    <td th:text="${book.author.name}">Author</td>
+                    <td th:text="${book.availableCopies + ' / ' + book.totalCopies}">0 / 0</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(recentBooks)}">
+                    <td colspan="3">No books available.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2 th:text="${memberOnly} ? 'Your Issue Records' : 'Recent Issue Records'">Issue Records</h2>
+                <a th:href="@{/issues}">View all</a>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>User</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="issue : ${issueRecords}">
+                    <td th:text="${issue.book.title}">Book</td>
+                    <td th:text="${issue.user.fullName}">User</td>
+                    <td th:text="${issue.returned ? 'Returned' : 'Due ' + issue.dueDate}">Status</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(issueRecords)}">
+                    <td colspan="3">No issue records found.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

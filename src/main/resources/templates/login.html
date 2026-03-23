@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="login-page">
+<main class="login-card">
+    <div>
+        <h1>Library Management System</h1>
+        <p>Sign in with a seeded account to manage books, users, and issue records.</p>
+    </div>
+
+    <div th:if="${param.error}" class="alert error">Invalid username or password.</div>
+    <div th:if="${param.logout}" class="alert success">You have been logged out.</div>
+
+    <form th:action="@{/login}" method="post" class="form-grid">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+
+        <button type="submit">Sign In</button>
+    </form>
+
+    <section class="credentials">
+        <h2>Seeded Accounts</h2>
+        <p><strong>Admin:</strong> admin / admin123</p>
+        <p><strong>Librarian:</strong> librarian / lib123</p>
+        <p><strong>Member:</strong> member / member123</p>
+    </section>
+</main>
+</body>
+</html>

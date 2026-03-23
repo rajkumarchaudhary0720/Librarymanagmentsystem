@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Records | Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/header :: header('Issue Records')}"></div>
+    <div class="flash success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2 th:text="${memberOnly ? 'My Borrowed Books' : 'Issue Register'}">Issue Register</h2>
+            <a th:href="@{/issues/new}" class="button-link" sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">Issue Book</a>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>Book</th>
+                <th>User</th>
+                <th>Issued On</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="issue : ${issues}">
+                <td th:text="${issue.book.title}">Book</td>
+                <td th:text="${issue.user.fullName}">User</td>
+                <td th:text="${issue.issueDate}">2026-01-01</td>
+                <td th:text="${issue.dueDate}">2026-01-14</td>
+                <td th:text="${issue.returned ? 'Returned on ' + issue.returnDate : 'Active'}">Active</td>
+                <td sec:authorize="hasAnyRole('ADMIN','LIBRARIAN')">
+                    <form th:if="${!issue.returned}" th:action="@{/issues/{id}/return(id=${issue.id})}" method="post">
+                        <button type="submit">Return</button>
+                    </form>
+                    <span th:if="${issue.returned}">Closed</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(issues)}">
+                <td colspan="6">No issue records found.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

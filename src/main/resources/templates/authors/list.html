@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors | Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/header :: header('Authors')}"></div>
+    <div class="flash success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Author Directory</h2>
+            <a th:href="@{/authors/new}" class="button-link">Add Author</a>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Biography</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="author : ${authors}">
+                <td th:text="${author.name}">Name</td>
+                <td th:text="${author.biography}">Biography</td>
+                <td><a th:href="@{/authors/{id}/edit(id=${author.id})}">Edit</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(authors)}">
+                <td colspan="3">No authors found.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

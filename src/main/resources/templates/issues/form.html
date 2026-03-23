@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Book | Library Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/header :: header('Issue Book')}"></div>
+
+    <section class="panel narrow">
+        <div class="alert error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+        <form th:action="@{/issues}" th:object="${issueForm}" method="post" class="form-grid">
+            <label for="bookId">Book</label>
+            <select id="bookId" th:field="*{bookId}" required>
+                <option value="">Select book</option>
+                <option th:each="book : ${books}" th:value="${book.id}" th:text="${book.title + ' (' + book.availableCopies + ' available)'}"></option>
+            </select>
+
+            <label for="userId">Borrower</label>
+            <select id="userId" th:field="*{userId}" required>
+                <option value="">Select user</option>
+                <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.fullName + ' - ' + user.username}"></option>
+            </select>
+
+            <label for="dueDate">Due Date</label>
+            <input id="dueDate" type="date" th:field="*{dueDate}" required>
+
+            <button type="submit">Issue Book</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>
